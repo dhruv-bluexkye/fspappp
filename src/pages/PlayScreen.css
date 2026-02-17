@@ -48,21 +48,86 @@
   position: relative;
   margin: 16px;
   min-height: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.camera-bg {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.4;
+  z-index: 1;
 }
 .camera-placeholder {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: var(--color-muted);
+  color: rgba(255, 255, 255, 0.5);
+}
+.camera-rec-dot {
+  position: absolute;
+  top: -80px;
+  left: -60px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #E53E3E;
+  box-shadow: 0 0 6px #E53E3E;
+  animation: blink 1.5s infinite;
+}
+.camera-rec-dot::after {
+  content: 'REC';
+  position: absolute;
+  left: 16px;
+  top: -3px;
+  font-size: 11px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: #E53E3E;
+  letter-spacing: 1px;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.camera-crosshair {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  border-radius: 2px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 .sponsor-tag {
   position: absolute;
-  bottom: 16px; right: 16px;
-  padding: 4px 12px;
-  background: var(--color-overlay);
-  border-radius: 4px;
+  bottom: 12px; right: 12px;
+  padding: 6px 12px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  border-radius: 6px;
   color: #fff;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+.sponsor-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  object-fit: cover;
 }
 .sport-selector { padding: 16px; text-align: center; flex-shrink: 0; }
 .sport-circles { display: flex; justify-content: center; gap: 16px; }

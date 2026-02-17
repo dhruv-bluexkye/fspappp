@@ -76,13 +76,19 @@ export default function PlayScreen() {
       )}
 
       <div className="camera-area">
+        <div className="camera-bg" style={{ backgroundImage: 'url(/images/play-camera-bg.jpg)' }}></div>
         <div className="camera-placeholder">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="80" height="80">
+          <div className="camera-rec-dot"></div>
+          <svg viewBox="0 0 24 24" fill="currentColor" width="64" height="64">
             <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/>
           </svg>
-          <div className="caption" style={{ marginTop: '16px' }}>CAMERA FEED</div>
+          <div className="caption" style={{ marginTop: '12px' }}>CAMERA FEED</div>
+          <div className="camera-crosshair"></div>
         </div>
-        <div className="sponsor-tag caption">By: Nike</div>
+        <div className="sponsor-tag caption">
+          <img src="/images/sponsor-nike.jpg" alt="" className="sponsor-thumb" />
+          BY: NIKE
+        </div>
       </div>
 
       {!isPlaying && (

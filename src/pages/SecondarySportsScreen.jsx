@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import Button from '../components/ui/Button';
+import FspLogo from '../components/ui/FspLogo';
 import './PrimarySportScreen.css';
 
 const SPORTS = [
@@ -60,9 +61,12 @@ export default function SecondarySportsScreen() {
   return (
     <div className="sport-picker-screen">
       <div className="sport-picker-top">
-        <button className="skip-btn" onClick={() => navigate('/home')}>
-          Skip
-        </button>
+        <div className="sport-picker-top-row">
+          <FspLogo height={24} />
+          <button className="skip-btn" onClick={() => navigate('/home')}>
+            Skip
+          </button>
+        </div>
 
         <div className="sport-picker-header">
           <h1 className="sport-picker-title display-text">

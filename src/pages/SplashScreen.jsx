@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import Button from '../components/ui/Button';
+import FspLogo from '../components/ui/FspLogo';
 import './SplashScreen.css';
 
 export default function SplashScreen() {
@@ -10,11 +11,7 @@ export default function SplashScreen() {
       <div className="splash-slash"></div>
 
       <div className="splash-content">
-        <div className="splash-logo">
-          <span className="splash-logo-text">FSP</span>
-          <span className="splash-logo-dot">.</span>
-        </div>
-        <p className="splash-tagline">Future of Sports</p>
+        <FspLogo height={56} className="splash-logo-svg" />
       </div>
 
       <div className="splash-cta">

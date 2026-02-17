@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Button from '../components/ui/Button';
+import FspLogo from '../components/ui/FspLogo';
 import './PrimarySportScreen.css';
 
 const SPORTS = [
@@ -50,16 +51,19 @@ export default function PrimarySportScreen() {
   return (
     <div className="sport-picker-screen">
       <div className="sport-picker-top">
-        <button className="skip-btn" onClick={() => navigate('/onboarding/secondary')}>
-          Skip
-        </button>
+        <div className="sport-picker-top-row">
+          <FspLogo height={24} />
+          <button className="skip-btn" onClick={() => navigate('/onboarding/secondary')}>
+            Skip
+          </button>
+        </div>
 
         <div className="sport-picker-header">
           <h1 className="sport-picker-title display-text">
             What's your primary sport?
           </h1>
           <p className="sport-picker-subtitle">
-            Choose one sport as your main focus. This helps us personalize your FSP experience.
+            Choose one sport as your main focus. This helps us personalize your experience.
           </p>
         </div>
 

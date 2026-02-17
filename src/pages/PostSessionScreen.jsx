@@ -13,16 +13,30 @@ export default function PostSessionScreen() {
 
       <div className="post-session-overlay glass-panel">
         <div className="ad-slot glass-panel">
-          <div className="caption">SPONSORED</div>
-          <div className="utility" style={{ marginTop: '8px' }}>
-            Get 15% off Nike gear with code CROSSBAR
+          <div className="ad-slot-inner">
+            <img src="/images/sponsor-nike.jpg" alt="" className="ad-thumb" />
+            <div className="ad-text">
+              <div className="caption">SPONSORED</div>
+              <div className="utility" style={{ marginTop: '4px' }}>
+                Get 15% off Nike gear with code CROSSBAR
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="replay-preview">
+          <img src="/images/post-replay-thumb.jpg" alt="" className="replay-thumb" />
+          <div className="replay-play-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
           </div>
         </div>
 
         <div className="score-display">
           <div className="display-text h2">YOUR SCORE</div>
           <div className="final-score">
-            🏆 {score} 🏆
+            {score}
           </div>
         </div>
 

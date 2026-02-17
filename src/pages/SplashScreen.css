@@ -25,25 +25,8 @@
   justify-content: center;
   z-index: 2;
 }
-.splash-logo {
-  font-family: var(--font-heading);
-  font-size: 64px;
-  font-weight: 900;
-  letter-spacing: -2px;
-  transform: skewX(-5deg);
-  margin-bottom: 16px;
-}
-.splash-logo-text { color: var(--color-text-primary); }
-.splash-logo-dot {
-  color: var(--color-accent);
-  filter: drop-shadow(0 0 10px var(--color-accent));
-}
-.splash-tagline {
-  font-family: var(--font-heading);
-  font-size: 16px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  color: var(--color-text-secondary);
+.splash-logo-svg {
+  color: var(--color-text-primary);
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
 }
 .splash-cta { width: 100%; z-index: 2; flex-shrink: 0; }

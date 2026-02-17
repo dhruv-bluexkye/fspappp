@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { useTheme } from '../../context/ThemeContext';
+import FspLogo from '../ui/FspLogo';
 import './AppHeader.css';
 
 export default function AppHeader() {
@@ -9,10 +10,7 @@ export default function AppHeader() {
   return (
     <header className="app-header">
       <div className="brand" onClick={() => navigate('/home')}>
-        <div className="logo">
-          <span className="logo-text">FSP</span>
-          <span className="logo-dot">.</span>
-        </div>
+        <FspLogo height={28} />
       </div>
 
       <div className="header-icons">

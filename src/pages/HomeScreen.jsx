@@ -15,6 +15,7 @@ const CHALLENGES = [
     tag: 'Ends in 2h 15m',
     entry: '50 SP',
     prize: '$500 POOL',
+    image: '/images/hero-crossbar.jpg',
   },
   {
     id: 2,
@@ -24,6 +25,7 @@ const CHALLENGES = [
     tag: 'Ends in 3d 8h',
     entry: '100 SP',
     prize: '$2,000 POOL',
+    image: '/images/hero-halfcourt.jpg',
   },
   {
     id: 3,
@@ -33,6 +35,7 @@ const CHALLENGES = [
     tag: 'Ends in 45m',
     entry: '25 SP',
     prize: '$250 POOL',
+    image: '/images/hero-freethrow.jpg',
   },
 ];
 
@@ -43,7 +46,7 @@ const HIGHLIGHTS = [
     title: 'CROSSBAR HIT',
     sport: 'Lacrosse',
     views: '24.5K',
-    gradient: 'linear-gradient(160deg, #1e3a5f, #0a1828)',
+    image: '/images/reel-lacrosse.jpg',
   },
   {
     id: 2,
@@ -51,7 +54,7 @@ const HIGHLIGHTS = [
     title: '3-POINTER DRILL',
     sport: 'Basketball',
     views: '18.2K',
-    gradient: 'linear-gradient(160deg, #3a1e3a, #1a0a1a)',
+    image: '/images/reel-basketball.jpg',
   },
   {
     id: 3,
@@ -59,7 +62,7 @@ const HIGHLIGHTS = [
     title: 'PENALTY KICK',
     sport: 'Soccer',
     views: '42.1K',
-    gradient: 'linear-gradient(160deg, #1e3a1e, #0a1a0a)',
+    image: '/images/reel-soccer.jpg',
   },
   {
     id: 4,
@@ -67,7 +70,7 @@ const HIGHLIGHTS = [
     title: 'SPEED DRILL',
     sport: 'Track',
     views: '9.8K',
-    gradient: 'linear-gradient(160deg, #3a3a1e, #1a1a0a)',
+    image: '/images/reel-track.jpg',
   },
 ];
 
@@ -102,11 +105,11 @@ export default function HomeScreen() {
   };
 
   const stories = [
-    { id: 1, label: 'LIVE NOW', isLive: true },
-    { id: 2, label: '@josh_lax' },
-    { id: 3, label: '@sarahfit' },
-    { id: 4, label: '@team_usa' },
-    { id: 5, label: '@dunk_king' },
+    { id: 1, label: 'LIVE NOW', isLive: true, initials: 'LV', color: '#E53E3E' },
+    { id: 2, label: '@josh_lax', initials: 'JL', color: '#3182CE' },
+    { id: 3, label: '@sarahfit', initials: 'SF', color: '#D69E2E' },
+    { id: 4, label: '@team_usa', initials: 'TU', color: '#38A169' },
+    { id: 5, label: '@dunk_king', initials: 'DK', color: '#805AD5' },
   ];
 
   return (
@@ -131,7 +134,9 @@ export default function HomeScreen() {
           {stories.map((story) => (
             <div key={story.id} className="story-item">
               <div className={`story-ring ${story.isLive ? 'live' : ''}`}>
-                <div className="story-img"></div>
+                <div className="story-img" style={{ background: story.color, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <span style={{ color: '#fff', fontSize: '18px', fontWeight: 700, fontFamily: 'var(--font-heading)' }}>{story.initials}</span>
+                </div>
               </div>
               <span className={`story-label ${story.isLive ? 'utility' : ''}`}>
                 {story.label}
@@ -177,7 +182,7 @@ export default function HomeScreen() {
           >
             {CHALLENGES.map((ch) => (
               <div key={ch.id} className="hero-card" onClick={() => navigate('/play')}>
-                <div className="hero-bg"></div>
+                <div className="hero-bg" style={{ backgroundImage: `url(${ch.image})` }}></div>
                 <div className="hero-slash"></div>
                 <div className="live-tag">{ch.tag}</div>
 
@@ -215,8 +220,12 @@ export default function HomeScreen() {
         <div className="wager-strip glass-panel">
           <div className="wager-left">
             <div className="avatar-stack">
-              <div className="avatar"></div>
-              <div className="avatar"></div>
+              <div className="avatar" style={{ background: '#3182CE', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <span style={{ color: '#fff', fontSize: '11px', fontWeight: 700, fontFamily: 'var(--font-heading)' }}>M</span>
+              </div>
+              <div className="avatar" style={{ background: '#E53E3E', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <span style={{ color: '#fff', fontSize: '11px', fontWeight: 700, fontFamily: 'var(--font-heading)' }}>D</span>
+              </div>
             </div>
             <div>
               <div className="utility" style={{ fontSize: '12px' }}>Mike vs. Dave</div>
@@ -235,7 +244,7 @@ export default function HomeScreen() {
               className="highlight-card"
               onClick={() => navigate(`/highlights/${idx}`)}
             >
-              <div className="highlight-thumb" style={{ background: hl.gradient }}>
+              <div className="highlight-thumb" style={{ backgroundImage: `url(${hl.image})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
                 <div className="highlight-play-icon">
                   <svg viewBox="0 0 24 24" fill="currentColor">
                     <path d="M8 5v14l11-7z"/>
@@ -261,7 +270,7 @@ export default function HomeScreen() {
         <SectionHeader title="BRAND DEALS" accentColor="red" onAction={() => navigate('/earn')} />
         <div className="scroll-row hide-scrollbar">
           <div className="deal-card glass-panel" onClick={() => navigate('/earn')}>
-            <div className="deal-icon"></div>
+            <div className="deal-icon" style={{ backgroundImage: 'url(/images/deal-lacrosse.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }}></div>
             <div>
               <div className="caption text-accent">UNLOCK WITH 5 GOLDEN TICKETS</div>
               <div className="utility" style={{ fontSize: '16px', marginTop: '4px' }}>

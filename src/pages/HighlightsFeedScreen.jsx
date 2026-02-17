@@ -13,7 +13,7 @@ const HIGHLIGHTS = [
     views: '24.5K',
     likes: '3.2K',
     challenge: 'Crossbar Challenge',
-    gradient: 'linear-gradient(160deg, #1e3a5f 0%, #0a1828 100%)',
+    image: '/images/reel-lacrosse.jpg',
     description: 'Perfect crossbar hit from 30 yards out. Can you beat this?',
   },
   {
@@ -25,7 +25,7 @@ const HIGHLIGHTS = [
     views: '18.2K',
     likes: '2.8K',
     challenge: 'Half Court Shot',
-    gradient: 'linear-gradient(160deg, #3a1e3a 0%, #1a0a1a 100%)',
+    image: '/images/reel-basketball.jpg',
     description: '5 three-pointers in 30 seconds. New personal record!',
   },
   {
@@ -37,7 +37,7 @@ const HIGHLIGHTS = [
     views: '42.1K',
     likes: '8.1K',
     challenge: 'Penalty Master',
-    gradient: 'linear-gradient(160deg, #1e3a1e 0%, #0a1a0a 100%)',
+    image: '/images/reel-soccer.jpg',
     description: 'Top corner every time. 10/10 penalties. Who can match this?',
   },
   {
@@ -49,7 +49,7 @@ const HIGHLIGHTS = [
     views: '9.8K',
     likes: '1.4K',
     challenge: 'Sprint Challenge',
-    gradient: 'linear-gradient(160deg, #3a3a1e 0%, #1a1a0a 100%)',
+    image: '/images/reel-track.jpg',
     description: '40-yard dash in 4.3 seconds. Track season is here.',
   },
 ];
@@ -94,7 +94,7 @@ export default function HighlightsFeedScreen() {
         {HIGHLIGHTS.map((hl, idx) => (
           <div key={hl.id} className="feed-reel">
             {/* Video area */}
-            <div className="reel-video" style={{ background: hl.gradient }}>
+            <div className="reel-video" style={{ backgroundImage: `url(${hl.image})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
               <div className="reel-play-btn">
                 <svg viewBox="0 0 24 24" fill="currentColor">
                   <path d="M8 5v14l11-7z"/>

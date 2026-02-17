@@ -15,11 +15,16 @@
   position: relative;
 }
 
+/* ── Top Row (Logo + Skip) ── */
+.sport-picker-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
 /* ── Skip Button ── */
 .skip-btn {
-  position: absolute;
-  top: 16px;
-  right: 20px;
   background: none;
   border: none;
   color: var(--color-accent);
