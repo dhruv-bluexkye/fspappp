@@ -1,45 +1,165 @@
-.login-screen { padding: 16px; }
-.skip-btn {
-  align-self: flex-end;
-  background: transparent;
-  border: none;
-  color: var(--color-text-secondary);
-  font-family: var(--font-heading);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  padding: 8px 16px;
-  min-height: 44px;
-  flex-shrink: 0;
-}
-.skip-btn:hover { color: var(--color-text-primary); }
-.login-content {
-  flex: 1;
+/* ── Login Screen — full-screen layout ── */
+.login-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  width: 100%;
-  overflow-y: auto;
-  min-height: 0;
+  background: #000 !important; /* override global var(--color-bg) so backdrop shows */
 }
-.login-title { font-size: 28px; margin-bottom: 24px; text-align: center; }
-.login-form { display: flex; flex-direction: column; gap: 16px; }
+
+/* ── Cross-dissolve backdrop ── */
+.login-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.login-backdrop-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center top;
+  opacity: 0;
+  transition: opacity 1.4s ease-in-out;
+}
+.login-backdrop-slide.active {
+  opacity: 1;
+}
+
+/* Dark gradient — heavier at bottom so form is readable */
+.login-backdrop-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.18) 0%,
+    rgba(0, 0, 0, 0.10) 30%,
+    rgba(0, 0, 0, 0.55) 60%,
+    rgba(0, 0, 0, 0.88) 100%
+  );
+}
+
+/* ── Skip button ── */
+.skip-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 16px;
+  min-height: 36px;
+  letter-spacing: 0.5px;
+  transition: all 0.2s;
+}
+.skip-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+/* ── Bottom glass panel ── */
+.login-panel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  background: rgba(10, 13, 20, 0.78);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  padding: 24px 20px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 82vh;
+  overflow-y: auto;
+}
+
+/* ── Panel header — logo + tagline ── */
+.login-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.login-logo {
+  color: #fff;
+  flex-shrink: 0;
+}
+.login-tagline {
+  color: var(--color-accent);
+  letter-spacing: 1.5px;
+  font-size: 11px;
+}
+
+/* ── Title ── */
+.login-title {
+  font-size: 26px;
+  margin-bottom: 16px;
+  color: #fff;
+}
+
+/* ── Form ── */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── Checkbox ── */
 .checkbox-label {
   display: flex;
   align-items: flex-start;
   gap: 8px;
   cursor: pointer;
-  font-size: 14px;
-  color: var(--color-text-secondary);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
   line-height: 1.5;
   min-height: 44px;
   padding: 8px 0;
 }
 .checkbox-input {
-  width: 20px; height: 20px;
+  width: 18px;
+  height: 18px;
   accent-color: var(--color-accent);
   cursor: pointer;
   flex-shrink: 0;
   margin-top: 2px;
 }
 .checkbox-text { flex: 1; }
+
+/* ── Slide dots ── */
+.login-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+.login-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s;
+}
+.login-dot.active {
+  background: var(--color-accent);
+  width: 20px;
+  border-radius: 3px;
+  box-shadow: 0 0 8px rgba(14, 165, 233, 0.5);
+}
