@@ -6,15 +6,15 @@ import './HighlightsFeedScreen.css';
 const HIGHLIGHTS = [
   {
     id: 1,
-    creator: '@josh_lax',
-    avatar: 'J',
-    title: 'CROSSBAR HIT',
-    sport: 'Lacrosse',
+    creator: '@sprint_king',
+    avatar: 'S',
+    title: 'FULL SPRINT',
+    sport: 'Track',
     views: '24.5K',
     likes: '3.2K',
-    challenge: 'Crossbar Challenge',
-    image: '/images/reel-lacrosse.jpg',
-    description: 'Perfect crossbar hit from 30 yards out. Can you beat this?',
+    challenge: 'Sprint Challenge',
+    image: '/images/reel-sprinters.jpg',
+    description: '40-yard dash in 4.2s. Motion blur doesn\'t lie. Can you beat this?',
   },
   {
     id: 2,

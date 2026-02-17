@@ -4,11 +4,11 @@ import Button from '../components/ui/Button';
 import './PlayScreen.css';
 
 const SPORTS = [
-  { id: 'soccer', icon: '⚽' },
-  { id: 'basketball', icon: '🏀' },
-  { id: 'tennis', icon: '🎾' },
-  { id: 'baseball', icon: '⚾' },
-  { id: 'football', icon: '🏈' },
+  { id: 'soccer', icon: '⚽', bg: '/images/play-soccer-bg.jpg' },
+  { id: 'basketball', icon: '🏀', bg: '/images/play-basketball-bg.jpg' },
+  { id: 'tennis', icon: '🎾', bg: '/images/play-tennis-bg.jpg' },
+  { id: 'baseball', icon: '⚾', bg: '/images/play-baseball-bg.jpg' },
+  { id: 'football', icon: '🏈', bg: '/images/play-football-bg.jpg' },
 ];
 
 const RULES = [
@@ -20,7 +20,7 @@ const RULES = [
 
 export default function PlayScreen() {
   const navigate = useNavigate();
-  const [selectedSport, setSelectedSport] = useState(null);
+  const [selectedSport, setSelectedSport] = useState(SPORTS[0].id);
   const [showRules, setShowRules] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [timeLeft, setTimeLeft] = useState(60);
@@ -76,7 +76,10 @@ export default function PlayScreen() {
       )}
 
       <div className="camera-area">
-        <div className="camera-bg" style={{ backgroundImage: 'url(/images/play-camera-bg.jpg)' }}></div>
+        <div
+          className="camera-bg"
+          style={{ backgroundImage: `url(${SPORTS.find(s => s.id === selectedSport)?.bg || '/images/play-camera-bg.jpg'})` }}
+        ></div>
         <div className="camera-placeholder">
           <div className="camera-rec-dot"></div>
           <svg viewBox="0 0 24 24" fill="currentColor" width="64" height="64">
