@@ -1,4 +1,4 @@
-/* Highlights Row */
+/* ── Stories / Highlights Row ── */
 .highlights-row {
   display: flex;
   overflow-x: auto;
@@ -12,6 +12,7 @@
   align-items: center;
   gap: 6px;
   min-width: 64px;
+  cursor: pointer;
 }
 .story-ring {
   width: 64px;
@@ -37,12 +38,87 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  text-align: center;
 }
-/* Hero Section */
-.hero-section { padding: 16px; }
+
+/* ── Create Pool Tile ── */
+.story-ring.create-pool {
+  background: var(--color-accent);
+  padding: 0;
+}
+.create-pool-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.create-pool-icon {
+  width: 28px;
+  height: 28px;
+  color: #fff;
+}
+
+/* ── Hero Section ── */
+.hero-section {
+  padding: 16px;
+  padding-bottom: 8px;
+}
+
+/* Top row: label + arrows */
+.hero-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+/* Carousel arrows */
+.carousel-arrows {
+  display: flex;
+  gap: 4px;
+}
+.arrow-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-card);
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.15s;
+}
+.arrow-btn svg {
+  width: 18px;
+  height: 18px;
+}
+.arrow-btn:hover:not(:disabled) {
+  background: var(--color-card-hover);
+  border-color: var(--color-accent);
+}
+.arrow-btn.disabled,
+.arrow-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* Hero carousel */
+.hero-carousel {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 12px;
+}
 .hero-card {
   background: var(--color-card);
-  height: 300px;
+  min-width: 100%;
+  height: 280px;
   border-radius: 8px;
   position: relative;
   overflow: hidden;
@@ -52,6 +128,8 @@
   padding: 16px;
   clip-path: polygon(0 0, 100% 0, 100% 95%, 90% 100%, 0 100%);
   cursor: pointer;
+  scroll-snap-align: start;
+  flex-shrink: 0;
 }
 .hero-bg {
   position: absolute;
@@ -94,7 +172,31 @@
   font-size: 13px;
   color: var(--color-text-secondary);
 }
-/* Wager Strip */
+
+/* Carousel dots */
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding-top: 10px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: var(--color-muted);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.2s;
+}
+.dot.active {
+  background: var(--color-accent);
+  width: 20px;
+  border-radius: 4px;
+}
+
+/* ── Wager Strip ── */
 .wager-strip {
   margin: 16px;
   border-radius: 8px;
@@ -128,15 +230,115 @@
   min-height: 40px;
 }
 .wager-btn:hover { background: var(--color-surface-glass); }
-/* Scroll Row */
+
+/* ── Scroll Row ── */
 .scroll-row {
   display: flex;
   overflow-x: auto;
   padding: 0 16px;
-  gap: 16px;
+  gap: 12px;
   padding-bottom: 16px;
 }
-/* Deal Card */
+
+/* ── Highlight / Reel Cards ── */
+.highlight-card {
+  min-width: 140px;
+  width: 140px;
+  height: 200px;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.15s;
+}
+.highlight-card:active {
+  transform: scale(0.97);
+}
+.highlight-thumb {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.highlight-play-icon {
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(4px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.8;
+  z-index: 2;
+}
+.highlight-play-icon svg {
+  width: 18px;
+  height: 18px;
+  color: #fff;
+  margin-left: 2px;
+}
+.highlight-sport-tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  z-index: 3;
+}
+
+/* Bottom overlay with info */
+.highlight-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 10px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.4) 60%, transparent 100%);
+  z-index: 3;
+}
+.highlight-views {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+.eye-icon {
+  width: 14px;
+  height: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+.highlight-views span {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 600;
+}
+.highlight-creator {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 2px;
+}
+.highlight-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 13px;
+  color: #fff;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+/* ── Deal Card ── */
 .deal-card {
   min-width: 280px;
   height: 120px;

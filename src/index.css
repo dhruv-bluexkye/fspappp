@@ -107,7 +107,8 @@ body {
 .sport-picker-screen,
 .play-screen,
 .post-session-screen,
-.challenge-screen {
+.challenge-screen,
+.feed-screen {
   height: 100%;
   width: 100%;
   overflow: hidden;

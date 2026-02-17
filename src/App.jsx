@@ -10,6 +10,7 @@ import ProfileScreen from './pages/ProfileScreen';
 import PoolsScreen from './pages/PoolsScreen';
 import EarnScreen from './pages/EarnScreen';
 import ChallengeFriendScreen from './pages/ChallengeFriendScreen';
+import HighlightsFeedScreen from './pages/HighlightsFeedScreen';
 import './App.css';
 
 function App() {
@@ -27,6 +28,7 @@ function App() {
         <Route path="/pools" element={<PoolsScreen />} />
         <Route path="/earn" element={<EarnScreen />} />
         <Route path="/challenge" element={<ChallengeFriendScreen />} />
+        <Route path="/highlights/:startIndex" element={<HighlightsFeedScreen />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Router>
