@@ -27,6 +27,18 @@
 }
 .splash-logo-svg {
   color: var(--color-text-primary);
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+  filter: drop-shadow(0 2px 16px rgba(0, 0, 0, 0.45));
 }
-.splash-cta { width: 100%; z-index: 2; flex-shrink: 0; }
+.splash-cta {
+  width: 100%;
+  z-index: 2;
+  flex-shrink: 0;
+  background: var(--glass-bg-medium);
+  backdrop-filter: var(--glass-blur-md);
+  -webkit-backdrop-filter: var(--glass-blur-md);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px 20px 0 0;
+  padding: 20px 24px 28px;
+  box-shadow: 0 -8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08);
+  margin: 0 -24px -24px;
+}
