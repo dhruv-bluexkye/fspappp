@@ -1,44 +1,81 @@
+/* ── Pools Header — frosted glass bar ── */
 .pools-header {
-  padding: 16px;
+  padding: 14px 16px 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: var(--color-header-gradient);
   flex-shrink: 0;
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3), inset 0 -1px 0 rgba(255,255,255,0.04);
 }
+
+/* ── Section layout ── */
 .pools-section { padding: 16px; }
-.trending-pools-list { display: flex; flex-direction: column; gap: 16px; }
+.trending-pools-list { display: flex; flex-direction: column; gap: 12px; }
+
+/* ── Pool Row — glass card ── */
 .pool-item {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 16px;
-  border-radius: 8px;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.07);
+  transition: all 0.15s;
+}
+.pool-item:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.16);
 }
 .pool-icon-large {
-  width: 56px; height: 56px;
+  width: 52px; height: 52px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 32px;
-  background: var(--color-card);
-  border-radius: 4px;
+  font-size: 28px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.12);
   flex-shrink: 0;
 }
 .pool-details { flex: 1; display: flex; flex-direction: column; gap: 4px; }
-.pool-name { font-size: 18px; }
-.my-pools-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.pool-name { font-size: 16px; }
+
+/* ── My Pools Grid ── */
+.my-pools-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .my-pool-badge {
   aspect-ratio: 1;
-  border-radius: 8px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
+  font-size: 14px;
   cursor: pointer;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.07);
+  transition: all 0.2s;
+}
+.my-pool-badge:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.18);
 }
 .add-pool {
-  background: rgba(14, 165, 233, 0.1);
-  border: 2px dashed var(--color-accent);
+  background: rgba(14, 165, 233, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 2px dashed rgba(14,165,233,0.4) !important;
   color: var(--color-accent);
+  box-shadow: 0 0 12px rgba(14,165,233,0.1);
 }

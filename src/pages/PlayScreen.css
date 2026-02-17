@@ -210,7 +210,7 @@
 .rules-overlay {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0,0,0,0.65);
+  background: rgba(0,0,0,0.72);
   backdrop-filter: blur(32px);
   -webkit-backdrop-filter: blur(32px);
   display: flex;
@@ -224,15 +224,19 @@
   width: 100%;
   padding: 28px 24px;
   border-radius: 20px;
-  background: var(--glass-bg-strong);
-  backdrop-filter: var(--glass-blur-lg);
-  -webkit-backdrop-filter: var(--glass-blur-lg);
-  border: 1px solid rgba(255,255,255,0.16);
-  box-shadow: var(--glass-shadow-lg);
+  /* Always dark glass — modal sits over dark blurred backdrop regardless of theme */
+  background: rgba(14, 18, 24, 0.82);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+.rules-modal .display-text {
+  color: #fff !important;
 }
 .rules-list {
   list-style-position: inside;
-  color: var(--color-text-secondary);
+  color: rgba(255,255,255,0.72);
   line-height: 1.8;
   font-size: 14px;
 }

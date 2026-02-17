@@ -1,4 +1,7 @@
-.challenge-screen { padding: 16px; }
+.challenge-screen {
+  padding: 16px;
+  background: var(--color-bg);
+}
 .challenge-content {
   flex: 1;
   display: flex;
@@ -9,32 +12,51 @@
   min-height: 0;
 }
 .challenge-title { font-size: 28px; text-align: center; }
+
+/* Add friend — dark glass card */
 .add-friend-section {
   padding: 24px;
-  border-radius: 8px;
+  border-radius: 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.07);
 }
 .add-friend-btn {
   width: 72px; height: 72px;
   border-radius: 50%;
-  background: rgba(14, 165, 233, 0.1);
+  background: rgba(14, 165, 233, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 2px dashed var(--color-accent);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  box-shadow: 0 0 16px rgba(14,165,233,0.15);
+  transition: all 0.2s;
+}
+.add-friend-btn:hover {
+  background: rgba(14, 165, 233, 0.22);
+  box-shadow: 0 0 24px rgba(14,165,233,0.3);
 }
 .add-icon { font-size: 36px; color: var(--color-accent); font-weight: 300; }
 .wager-section { display: flex; flex-direction: column; }
+
+/* Apple Pay — glass pill */
 .apple-pay-btn {
   width: 100%;
   padding: 14px;
-  background: var(--color-card);
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 14px;
   color: var(--color-text-primary);
   font-family: var(--font-heading);
   font-size: 16px;
@@ -44,9 +66,25 @@
   justify-content: center;
   gap: 8px;
   cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 4px 16px rgba(0,0,0,0.25);
+  transition: all 0.2s;
+}
+.apple-pay-btn:hover {
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(255,255,255,0.24);
 }
 .apple-pay-btn span:first-child { font-size: 24px; }
-.message-preview { padding: 16px; border-radius: 8px; }
+
+/* Message preview — glass inset */
+.message-preview {
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+}
 .preview-text {
   color: var(--color-text-secondary);
   line-height: 1.6;
