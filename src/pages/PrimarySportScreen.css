@@ -1,19 +1,216 @@
-.sport-picker-screen { padding: 16px; }
-.sport-picker-header { text-align: center; flex-shrink: 0; }
-.sport-picker-title { font-size: 24px; line-height: 1.2; }
-.sport-picker-content {
-  flex: 1;
+/* ── Sport Picker Screen (Primary + Secondary) ── */
+.sport-picker-screen {
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+/* ── Top Section (fixed) ── */
+.sport-picker-top {
+  flex-shrink: 0;
+  padding: 16px 20px 0;
+  position: relative;
+}
+
+/* ── Skip Button ── */
+.skip-btn {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: var(--color-accent);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 0;
+  z-index: 2;
+}
+.skip-btn:active {
+  opacity: 0.7;
+}
+
+/* ── Header ── */
+.sport-picker-header {
+  padding-top: 8px;
+  padding-right: 60px;
+}
+.sport-picker-title {
+  font-size: 24px;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+.sport-picker-subtitle {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  margin-bottom: 16px;
+}
+
+/* ── Selection Counter (Secondary Screen) ── */
+.selection-counter {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.counter-text {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--color-accent);
+}
+.counter-label {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+/* ── Search Bar ── */
+.sport-search-bar {
+  display: flex;
+  align-items: center;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  gap: 10px;
+}
+.sport-search-bar:focus-within {
+  border-color: var(--color-accent);
+}
+.search-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+}
+.search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.search-input::placeholder {
+  color: var(--color-text-muted);
+}
+.search-clear {
+  background: none;
+  border: none;
+  padding: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.search-clear svg {
+  width: 18px;
+  height: 18px;
+  color: var(--color-text-muted);
+}
+
+/* ── Scrollable Sport List ── */
+.sport-list {
+  flex: 1;
   overflow-y: auto;
+  overflow-x: hidden;
   min-height: 0;
-  margin-top: 16px;
+  padding: 4px 20px 16px;
 }
-.sports-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  padding-bottom: 16px;
+
+/* ── Empty State ── */
+.sport-empty {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--color-text-muted);
+  font-size: 14px;
 }
-.sport-picker-footer { flex-shrink: 0; padding-top: 8px; }
+
+/* ── Sport Row ── */
+.sport-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  margin-bottom: 8px;
+  gap: 14px;
+  text-align: left;
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+}
+.sport-row:last-child {
+  margin-bottom: 0;
+}
+.sport-row:active {
+  transform: scale(0.99);
+}
+.sport-row:hover {
+  background: var(--color-card);
+}
+
+/* Selected State */
+.sport-row.selected {
+  border-color: var(--color-accent);
+  background: rgba(14, 165, 233, 0.08);
+}
+
+/* Disabled State (max reached) */
+.sport-row.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.sport-row.disabled:hover {
+  background: transparent;
+}
+.sport-row.disabled:active {
+  transform: none;
+}
+
+/* ── Row Elements ── */
+.sport-row-icon {
+  font-size: 22px;
+  width: 32px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.sport-row-name {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 500;
+}
+.sport-row-check {
+  width: 24px;
+  height: 24px;
+  background: var(--color-accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.sport-row-check svg {
+  width: 16px;
+  height: 16px;
+  color: #fff;
+}
+
+/* ── Footer ── */
+.sport-picker-footer {
+  flex-shrink: 0;
+  padding: 12px 20px 20px;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
