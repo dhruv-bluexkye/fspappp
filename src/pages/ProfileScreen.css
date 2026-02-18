@@ -55,7 +55,15 @@
   text-shadow: 0 0 16px rgba(14,165,233,0.35);
 }
 .stat-divider { width: 1px; background: rgba(255,255,255,0.1); }
-.profile-invite { padding: 0 16px; }
+.profile-invite {
+  padding: 0 16px;
+}
+.profile-invite .btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .profile-section { padding: 16px; }
 .section-title-small {
   font-size: 13px;
@@ -88,7 +96,13 @@
   background: rgba(14, 165, 233, 0.12);
   box-shadow: 0 0 12px rgba(14,165,233,0.15), inset 0 1px 0 rgba(255,255,255,0.1);
 }
-.sport-badge-icon { font-size: 20px; }
+.sport-badge-icon {
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  color: var(--color-text-secondary);
+}
+.sport-badge.primary .sport-badge-icon { color: var(--color-accent); }
 .sport-badge-name { font-size: 12px; }
 
 /* ── Leaderboard — glass rows ── */
@@ -105,7 +119,12 @@
   border: 1px solid rgba(255,255,255,0.1);
   box-shadow: 0 4px 16px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.07);
 }
-.leaderboard-icon { font-size: 24px; }
+.leaderboard-icon {
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  color: var(--color-accent);
+}
 .leaderboard-name { flex: 1; font-size: 14px; }
 .leaderboard-rank {
   font-family: var(--font-heading);

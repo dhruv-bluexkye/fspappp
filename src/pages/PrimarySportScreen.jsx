@@ -2,35 +2,36 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Button from '../components/ui/Button';
 import FspLogo from '../components/ui/FspLogo';
+import SportIcon from '../components/ui/SportIcon';
 import './PrimarySportScreen.css';
 
 const SPORTS = [
-  { id: 'soccer', name: 'Soccer', icon: '⚽' },
-  { id: 'basketball', name: 'Basketball', icon: '🏀' },
-  { id: 'cricket', name: 'Cricket', icon: '🏏' },
-  { id: 'baseball', name: 'Baseball', icon: '⚾' },
-  { id: 'tennis', name: 'Tennis', icon: '🎾' },
-  { id: 'football', name: 'Football', icon: '🏈' },
-  { id: 'swimming', name: 'Swimming', icon: '🏊' },
-  { id: 'golf', name: 'Golf', icon: '⛳' },
-  { id: 'squash', name: 'Squash', icon: '🎾' },
-  { id: 'hockey', name: 'Hockey', icon: '🏒' },
-  { id: 'volleyball', name: 'Volleyball', icon: '🏐' },
-  { id: 'boxing', name: 'Boxing', icon: '🥊' },
-  { id: 'rugby', name: 'Rugby', icon: '🏉' },
-  { id: 'skiing', name: 'Skiing', icon: '⛷️' },
-  { id: 'snowboard', name: 'Snowboard', icon: '🏂' },
-  { id: 'surfing', name: 'Surfing', icon: '🏄' },
-  { id: 'cycling', name: 'Cycling', icon: '🚴' },
-  { id: 'running', name: 'Running', icon: '🏃' },
-  { id: 'martial-arts', name: 'Martial Arts', icon: '🥋' },
-  { id: 'table-tennis', name: 'Table Tennis', icon: '🏓' },
-  { id: 'badminton', name: 'Badminton', icon: '🏸' },
-  { id: 'skateboarding', name: 'Skateboarding', icon: '🛹' },
-  { id: 'wrestling', name: 'Wrestling', icon: '🤼' },
-  { id: 'yoga', name: 'Yoga', icon: '🧘' },
-  { id: 'weight-training', name: 'Weight Training', icon: '🏋️' },
-  { id: 'other', name: 'Other', icon: '🎯' },
+  { id: 'soccer',         name: 'Soccer' },
+  { id: 'basketball',     name: 'Basketball' },
+  { id: 'cricket',        name: 'Cricket' },
+  { id: 'baseball',       name: 'Baseball' },
+  { id: 'tennis',         name: 'Tennis' },
+  { id: 'football',       name: 'Football' },
+  { id: 'swimming',       name: 'Swimming' },
+  { id: 'golf',           name: 'Golf' },
+  { id: 'squash',         name: 'Squash' },
+  { id: 'hockey',         name: 'Hockey' },
+  { id: 'volleyball',     name: 'Volleyball' },
+  { id: 'boxing',         name: 'Boxing' },
+  { id: 'rugby',          name: 'Rugby' },
+  { id: 'skiing',         name: 'Skiing' },
+  { id: 'snowboard',      name: 'Snowboard' },
+  { id: 'surfing',        name: 'Surfing' },
+  { id: 'cycling',        name: 'Cycling' },
+  { id: 'running',        name: 'Running' },
+  { id: 'martial-arts',   name: 'Martial Arts' },
+  { id: 'table-tennis',   name: 'Table Tennis' },
+  { id: 'badminton',      name: 'Badminton' },
+  { id: 'skateboarding',  name: 'Skateboarding' },
+  { id: 'wrestling',      name: 'Wrestling' },
+  { id: 'yoga',           name: 'Yoga' },
+  { id: 'weight-training', name: 'Weight Training' },
+  { id: 'other',          name: 'Other' },
 ];
 
 export default function PrimarySportScreen() {
@@ -98,7 +99,7 @@ export default function PrimarySportScreen() {
             className={`sport-row ${selectedSport === sport.id ? 'selected' : ''}`}
             onClick={() => setSelectedSport(sport.id)}
           >
-            <span className="sport-row-icon">{sport.icon}</span>
+            <span className="sport-row-icon"><SportIcon id={sport.id} size={22} /></span>
             <span className="sport-row-name">{sport.name}</span>
             {selectedSport === sport.id && (
               <span className="sport-row-check">

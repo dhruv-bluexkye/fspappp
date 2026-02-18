@@ -1,14 +1,16 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { MdInfo, MdPlayArrow } from 'react-icons/md';
 import Button from '../components/ui/Button';
+import SportIcon from '../components/ui/SportIcon';
 import './PlayScreen.css';
 
 const SPORTS = [
-  { id: 'soccer', icon: '⚽', bg: '/images/play-soccer-bg.jpg' },
-  { id: 'basketball', icon: '🏀', bg: '/images/play-basketball-bg.jpg' },
-  { id: 'tennis', icon: '🎾', bg: '/images/play-tennis-bg.jpg' },
-  { id: 'baseball', icon: '⚾', bg: '/images/play-baseball-bg.jpg' },
-  { id: 'football', icon: '🏈', bg: '/images/play-football-bg.jpg' },
+  { id: 'soccer',     bg: '/images/play-soccer-bg.jpg' },
+  { id: 'basketball', bg: '/images/play-basketball-bg.jpg' },
+  { id: 'tennis',     bg: '/images/play-tennis-bg.jpg' },
+  { id: 'baseball',   bg: '/images/play-baseball-bg.jpg' },
+  { id: 'football',   bg: '/images/play-football-bg.jpg' },
 ];
 
 const RULES = [
@@ -64,7 +66,7 @@ export default function PlayScreen() {
           <div className="display-text h2">{score}</div>
         </div>
         <button className="info-btn" onClick={() => setShowRules(true)}>
-          ℹ️
+          <MdInfo size={20} />
         </button>
       </div>
 
@@ -105,7 +107,7 @@ export default function PlayScreen() {
                   className={`sport-circle ${selectedSport === sport.id ? 'selected' : ''}`}
                   onClick={() => setSelectedSport(sport.id)}
                 >
-                  {sport.icon}
+                  <SportIcon id={sport.id} size={26} />
                 </div>
               ))}
             </div>
@@ -113,7 +115,9 @@ export default function PlayScreen() {
 
           <div className="play-footer">
             <Button onClick={handleStart} disabled={!selectedSport}>
-              ▶ START
+              <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                <MdPlayArrow size={18} /> START
+              </span>
             </Button>
           </div>
         </>

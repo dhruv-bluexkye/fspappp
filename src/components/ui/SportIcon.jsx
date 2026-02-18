@@ -1,0 +1,57 @@
+import {
+  MdSportsSoccer,
+  MdSportsBasketball,
+  MdSportsCricket,
+  MdSportsBaseball,
+  MdSportsTennis,
+  MdSportsFootball,
+  MdPool,
+  MdSportsGolf,
+  MdSportsHockey,
+  MdSportsVolleyball,
+  MdSportsMma,
+  MdSportsRugby,
+  MdDownhillSkiing,
+  MdSnowboarding,
+  MdSurfing,
+  MdDirectionsBike,
+  MdDirectionsRun,
+  MdSkateboarding,
+  MdSelfImprovement,
+  MdFitnessCenter,
+  MdSports,
+} from 'react-icons/md';
+
+const SPORT_ICONS = {
+  soccer:           MdSportsSoccer,
+  basketball:       MdSportsBasketball,
+  cricket:          MdSportsCricket,
+  baseball:         MdSportsBaseball,
+  tennis:           MdSportsTennis,
+  football:         MdSportsFootball,
+  swimming:         MdPool,
+  golf:             MdSportsGolf,
+  squash:           MdSportsTennis,
+  hockey:           MdSportsHockey,
+  volleyball:       MdSportsVolleyball,
+  boxing:           MdSportsMma,
+  rugby:            MdSportsRugby,
+  skiing:           MdDownhillSkiing,
+  snowboard:        MdSnowboarding,
+  surfing:          MdSurfing,
+  cycling:          MdDirectionsBike,
+  running:          MdDirectionsRun,
+  'martial-arts':   MdSportsMma,
+  'table-tennis':   MdSportsTennis,
+  badminton:        MdSportsTennis,
+  skateboarding:    MdSkateboarding,
+  wrestling:        MdSportsMma,
+  yoga:             MdSelfImprovement,
+  'weight-training': MdFitnessCenter,
+  other:            MdSports,
+};
+
+export default function SportIcon({ id, size = 24, className = '', style }) {
+  const Icon = SPORT_ICONS[id] || MdSports;
+  return <Icon size={size} className={className} style={style} />;
+}
