@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { MdPlayArrow } from 'react-icons/md';
 import AppHeader from '../components/layout/AppHeader';
 import NavBar from '../components/layout/NavBar';
 import Button from '../components/ui/Button';
@@ -197,7 +198,9 @@ export default function HomeScreen() {
                     <span>PRIZE: {ch.prize}</span>
                   </div>
                   <Button>
-                    PROVE IT <span style={{ fontSize: '12px', verticalAlign: 'middle' }}>▶</span>
+                    <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                      PROVE IT <MdPlayArrow size={18} />
+                    </span>
                   </Button>
                 </div>
               </div>
@@ -233,6 +236,17 @@ export default function HomeScreen() {
             </div>
           </div>
           <button className="wager-btn">WATCH</button>
+        </div>
+
+        {/* Challenge a Friend CTA */}
+        <div className="challenge-cta-strip" onClick={() => navigate('/challenge')}>
+          <div>
+            <div className="caption" style={{ color: 'var(--color-text-secondary)', letterSpacing: '1px' }}>HEAD-TO-HEAD WAGER</div>
+            <div style={{ fontFamily: 'var(--font-heading)', fontSize: '18px', fontWeight: 700, letterSpacing: '2px', marginTop: '2px' }}>
+              CHALLENGE A <span style={{ color: 'var(--color-accent)' }}>FRIEND</span>
+            </div>
+          </div>
+          <MdPlayArrow size={26} style={{ color: 'var(--color-accent)', flexShrink: 0 }} />
         </div>
 
         {/* Highlights / Reels */}
