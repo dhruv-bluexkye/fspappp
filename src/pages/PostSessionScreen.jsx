@@ -1,5 +1,6 @@
 import { useNavigate, useLocation } from 'react-router-dom';
 import Button from '../components/ui/Button';
+import nikeLogo from '../assets/nike.jpg';
 import './PostSessionScreen.css';
 
 export default function PostSessionScreen() {
@@ -14,7 +15,7 @@ export default function PostSessionScreen() {
       <div className="post-session-overlay glass-panel">
         <div className="ad-slot glass-panel">
           <div className="ad-slot-inner">
-            <img src="/images/sponsor-nike.jpg" alt="" className="ad-thumb" />
+            <img src={nikeLogo} alt="" className="ad-thumb" />
             <div className="ad-text">
               <div className="caption">SPONSORED</div>
               <div className="utility" style={{ marginTop: '4px' }}>

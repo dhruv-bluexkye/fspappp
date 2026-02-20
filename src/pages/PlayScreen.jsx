@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { MdInfo, MdPlayArrow } from 'react-icons/md';
 import Button from '../components/ui/Button';
 import SportIcon from '../components/ui/SportIcon';
+import nikeLogo from '../assets/nike.jpg';
 import './PlayScreen.css';
 
 const SPORTS = [
@@ -25,6 +26,8 @@ export default function PlayScreen() {
   const [selectedSport, setSelectedSport] = useState(SPORTS[0].id);
   const [showRules, setShowRules] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isScrollerFading, setIsScrollerFading] = useState(false);
+  const [isScrollerVisible, setIsScrollerVisible] = useState(true);
   const [timeLeft, setTimeLeft] = useState(60);
   const [score, setScore] = useState(0);
 
@@ -44,15 +47,28 @@ export default function PlayScreen() {
     }
   }, [isPlaying, timeLeft, navigate, score]);
 
-  const handleStart = () => {
-    if (selectedSport && !isPlaying) {
-      setShowRules(true);
+  const handleSportSelect = (sportId) => {
+    setSelectedSport(sportId);
+    if (!isPlaying && isScrollerVisible) {
+      setIsScrollerFading(true);
+      setTimeout(() => {
+        setIsScrollerVisible(false);
+      }, 250);
     }
   };
 
-  const handleBeginChallenge = () => {
+  const handleStart = () => {
+    if (!selectedSport || isPlaying) return;
     setShowRules(false);
+    setScore(0);
+    setTimeLeft(60);
     setIsPlaying(true);
+  };
+
+  const handleChangeSport = () => {
+    if (isPlaying) return;
+    setIsScrollerVisible(true);
+    setIsScrollerFading(false);
   };
 
   return (
@@ -61,10 +77,14 @@ export default function PlayScreen() {
         <button className="back-btn" onClick={() => navigate('/home')}>
           ← Back
         </button>
-        <div className="play-score">
-          <div className="caption">SCORE</div>
-          <div className="display-text h2">{score}</div>
-        </div>
+        {isPlaying ? (
+          <div className="play-score">
+            <div className="caption">SCORE</div>
+            <div className="display-text h2">{score}</div>
+          </div>
+        ) : (
+          <div className="play-score play-score-empty"></div>
+        )}
         <button className="info-btn" onClick={() => setShowRules(true)}>
           <MdInfo size={20} />
         </button>
@@ -91,37 +111,45 @@ export default function PlayScreen() {
           <div className="camera-crosshair"></div>
         </div>
         <div className="sponsor-tag caption">
-          <img src="/images/sponsor-nike.jpg" alt="" className="sponsor-thumb" />
-          BY: NIKE
+          <img src={nikeLogo} alt="Nike" className="sponsor-thumb" />
         </div>
-      </div>
 
-      {!isPlaying && (
-        <>
-          <div className="sport-selector">
-            <div className="caption" style={{ marginBottom: '12px' }}>SELECT SPORT</div>
-            <div className="sport-circles">
-              {SPORTS.map((sport) => (
-                <div
-                  key={sport.id}
-                  className={`sport-circle ${selectedSport === sport.id ? 'selected' : ''}`}
-                  onClick={() => setSelectedSport(sport.id)}
-                >
-                  <SportIcon id={sport.id} size={26} />
+        {!isPlaying && (
+          <div className="play-overlay-controls">
+            <div className="sport-selector-inline">
+              <div className="caption" style={{ marginBottom: '10px' }}>SELECT SPORT</div>
+              {isScrollerVisible ? (
+                <div className={`sport-circles ${isScrollerFading ? 'fade-out' : ''}`}>
+                  {SPORTS.map((sport) => (
+                    <div
+                      key={sport.id}
+                      className={`sport-circle ${selectedSport === sport.id ? 'selected' : ''}`}
+                      onClick={() => handleSportSelect(sport.id)}
+                    >
+                      <SportIcon id={sport.id} size={26} />
+                    </div>
+                  ))}
                 </div>
-              ))}
+              ) : (
+                <div className="sport-selected-state">
+                  <span className="caption">Selected: {selectedSport.replace('-', ' ')}</span>
+                  <button className="change-sport-btn" onClick={handleChangeSport}>
+                    Change
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <div className="play-footer-overlay">
+              <Button onClick={handleStart} disabled={!selectedSport}>
+                <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                  <MdPlayArrow size={18} /> START
+                </span>
+              </Button>
             </div>
           </div>
-
-          <div className="play-footer">
-            <Button onClick={handleStart} disabled={!selectedSport}>
-              <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
-                <MdPlayArrow size={18} /> START
-              </span>
-            </Button>
-          </div>
-        </>
-      )}
+        )}
+      </div>
 
       {showRules && (
         <div className="rules-overlay" onClick={() => setShowRules(false)}>
@@ -132,7 +160,7 @@ export default function PlayScreen() {
                 <li key={idx}>{rule}</li>
               ))}
             </ol>
-            <Button onClick={handleBeginChallenge} style={{ marginTop: '24px' }}>
+            <Button onClick={() => setShowRules(false)} style={{ marginTop: '24px' }}>
               GOT IT
             </Button>
           </div>

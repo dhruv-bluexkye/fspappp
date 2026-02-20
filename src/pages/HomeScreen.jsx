@@ -5,38 +5,50 @@ import AppHeader from '../components/layout/AppHeader';
 import NavBar from '../components/layout/NavBar';
 import Button from '../components/ui/Button';
 import SectionHeader from '../components/ui/SectionHeader';
+import wpsLogo from '../assets/wps_logo.png';
+import lakersLogo from '../assets/la_lakers.jpg';
+import mookieLogo from '../assets/mookie-betts.jpg';
+import nikeLogo from '../assets/nike.jpg';
+import primeLogo from '../assets/prime.png';
+import polymarketLogo from '../assets/polymarket.png';
 import './HomeScreen.css';
 
 const CHALLENGES = [
   {
     id: 1,
-    label: 'Daily Global Challenge',
-    title: 'SPRINT',
+    label: 'WPS Challenge',
+    title: 'CROSSBAR',
     accent: 'CHALLENGE',
     tag: 'Ends in 2h 15m',
     entry: '50 SP',
     prize: '$500 POOL',
-    image: '/images/hero-track.jpg',
+    image: '/images/hero-crossbar.jpg',
+    logo: wpsLogo,
+    sponsor: { name: 'Nike', logo: nikeLogo },
   },
   {
     id: 2,
-    label: 'Weekly Showdown',
-    title: 'DUNK',
-    accent: 'CONTEST',
+    label: 'LA Lakers Pool',
+    title: 'HALFCOURT',
+    accent: 'SHOT',
     tag: 'Ends in 3d 8h',
     entry: '100 SP',
-    prize: '$2,000 POOL',
-    image: '/images/hero-basketball.jpg',
+    prize: '$2,500 POOL',
+    image: '/images/hero-halfcourt.jpg',
+    logo: lakersLogo,
+    sponsor: { name: 'Prime', logo: primeLogo },
   },
   {
     id: 3,
-    label: 'Flash Challenge',
-    title: 'ACE',
-    accent: 'SERVE',
-    tag: 'Ends in 45m',
-    entry: '25 SP',
-    prize: '$250 POOL',
-    image: '/images/hero-tennis.jpg',
+    label: 'Mookie Betts Challenge',
+    title: 'HOME RUN',
+    accent: 'DERBY',
+    tag: 'Ends in 1d 6h',
+    entry: '75 SP',
+    prize: '$1,000 POOL',
+    image: '/images/hero-basketball.jpg',
+    logo: mookieLogo,
+    sponsor: { name: 'Polymarket', logo: polymarketLogo },
   },
 ];
 
@@ -46,7 +58,7 @@ const HIGHLIGHTS = [
     creator: '@sprint_king',
     title: 'FULL SPRINT',
     sport: 'Track',
-    views: '24.5K',
+    participation: '1.2K',
     image: '/images/reel-sprinters.jpg',
   },
   {
@@ -54,7 +66,7 @@ const HIGHLIGHTS = [
     creator: '@sarahfit',
     title: 'DUNK DRILL',
     sport: 'Basketball',
-    views: '18.2K',
+    participation: '856',
     image: '/images/reel-basketball.jpg',
   },
   {
@@ -62,7 +74,7 @@ const HIGHLIGHTS = [
     creator: '@dunk_king',
     title: 'PENALTY KICK',
     sport: 'Soccer',
-    views: '42.1K',
+    participation: '2.4K',
     image: '/images/reel-soccer.jpg',
   },
   {
@@ -70,7 +82,7 @@ const HIGHLIGHTS = [
     creator: '@team_usa',
     title: 'SPEED DRILL',
     sport: 'Track',
-    views: '9.8K',
+    participation: '432',
     image: '/images/reel-track.jpg',
   },
 ];
@@ -187,6 +199,11 @@ export default function HomeScreen() {
                 <div className="hero-slash"></div>
                 <div className="live-tag">{ch.tag}</div>
 
+                {/* Challenge logo (top-right) */}
+                <div className="hero-challenge-logo">
+                  <img src={ch.logo} alt={ch.label} />
+                </div>
+
                 <div className="hero-content">
                   <div className="display-text hero-title">
                     {ch.title}<br />
@@ -197,11 +214,18 @@ export default function HomeScreen() {
                     <span>•</span>
                     <span>PRIZE: {ch.prize}</span>
                   </div>
-                  <Button>
-                    <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
-                      PROVE IT <MdPlayArrow size={18} />
-                    </span>
-                  </Button>
+                  <div className="hero-bottom-row">
+                    <Button>
+                      <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                        PROVE IT <MdPlayArrow size={18} />
+                      </span>
+                    </Button>
+                    {ch.sponsor && (
+                      <div className="hero-sponsor">
+                        <img src={ch.sponsor.logo} alt={ch.sponsor.name} />
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             ))}
@@ -269,9 +293,9 @@ export default function HomeScreen() {
               <div className="highlight-overlay">
                 <div className="highlight-views">
                   <svg className="eye-icon" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
                   </svg>
-                  <span>{hl.views}</span>
+                  <span>{hl.participation}</span>
                 </div>
                 <div className="highlight-creator">{hl.creator}</div>
                 <div className="highlight-title">{hl.title}</div>
@@ -280,19 +304,6 @@ export default function HomeScreen() {
           ))}
         </div>
 
-        {/* Brand Deals */}
-        <SectionHeader title="BRAND DEALS" accentColor="red" onAction={() => navigate('/earn')} />
-        <div className="scroll-row hide-scrollbar">
-          <div className="deal-card glass-panel" onClick={() => navigate('/earn')}>
-            <div className="deal-icon" style={{ backgroundImage: 'url(/images/deal-lacrosse.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }}></div>
-            <div>
-              <div className="caption text-accent">UNLOCK WITH 5 GOLDEN TICKETS</div>
-              <div className="utility" style={{ fontSize: '16px', marginTop: '4px' }}>
-                20% OFF GAIT LACROSSE
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
 
       <NavBar />

@@ -16,6 +16,10 @@ import {
 import { MdSportsSoccer } from 'react-icons/md';
 import NavBar from '../components/layout/NavBar';
 import Button from '../components/ui/Button';
+import nikeLogo from '../assets/nike.jpg';
+import adidasLogo from '../assets/adidas.jpg';
+import primeLogo from '../assets/prime.png';
+import polymarketLogo from '../assets/polymarket.png';
 import './EarnScreen.css';
 
 const TICKET_RULES = [
@@ -32,8 +36,10 @@ export default function EarnScreen() {
   const [showTicketInfo, setShowTicketInfo] = useState(false);
 
   const deals = [
-    { brand: 'Nike',   offer: '20% OFF',    Icon: MdShoppingBag },
-    { brand: 'Adidas', offer: 'B2G1 FREE',  Icon: MdSportsSoccer },
+    { brand: 'Nike',        offer: '20% OFF',     logo: nikeLogo },
+    { brand: 'Adidas',      offer: 'B2G1 FREE',   logo: adidasLogo },
+    { brand: 'Prime',       offer: '15% OFF',     logo: primeLogo },
+    { brand: 'Polymarket',  offer: 'BET & WIN',   logo: polymarketLogo },
   ];
 
   const travel = [
@@ -54,7 +60,7 @@ export default function EarnScreen() {
 
       <div className="content-area">
         <div className="earn-cards">
-          <div className="earn-card glass-panel" style={{ position: 'relative' }}>
+          <div className="earn-card golden-ticket-card glass-panel" style={{ position: 'relative' }}>
             <button
               className="ticket-info-btn"
               onClick={() => setShowTicketInfo(true)}
@@ -66,24 +72,27 @@ export default function EarnScreen() {
             <div className="earn-card-value">+1</div>
             <div className="caption">Total: 3 Golden Tickets</div>
           </div>
-
-          <div className="earn-card glass-panel">
-            <div className="earn-card-label caption">FSP SCORE</div>
-            <div className="earn-card-value" style={{ fontSize: '40px' }}>88</div>
-            <a href="#" className="text-accent" style={{ fontSize: '12px' }}>
-              Increase Score →
-            </a>
-          </div>
         </div>
 
-        <div className="action-grid">
-          <div className="action-card glass-panel">
-            <div className="action-icon"><MdDocumentScanner size={32} /></div>
-            <div className="utility">Scan Receipt</div>
-          </div>
-          <div className="action-card glass-panel">
-            <div className="action-icon"><MdPhotoCamera size={32} /></div>
-            <div className="utility">Show Your Gear</div>
+        <div className="earn-cards">
+          <div className="earn-card fsp-action-box glass-panel">
+            <div className="fsp-score-section">
+              <div className="earn-card-label caption" style={{ fontSize: '11px', marginBottom: '4px' }}>FSP SCORE</div>
+              <div className="earn-card-value" style={{ fontSize: '32px' }}>88</div>
+              <a href="#" className="text-accent" style={{ fontSize: '11px', marginTop: '4px' }}>
+                Increase Score →
+              </a>
+            </div>
+            <div className="fsp-actions-section">
+              <button className="fsp-action-btn glass-panel" onClick={() => navigate('/play')}>
+                <MdDocumentScanner size={24} />
+                <span className="utility" style={{ fontSize: '13px' }}>Scan Receipt</span>
+              </button>
+              <button className="fsp-action-btn glass-panel" onClick={() => navigate('/play')}>
+                <MdPhotoCamera size={24} />
+                <span className="utility" style={{ fontSize: '13px' }}>Show Your Gear</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -92,7 +101,9 @@ export default function EarnScreen() {
           <div className="deals-carousel hide-scrollbar">
             {deals.map((deal, idx) => (
               <div key={idx} className="deal-card-horizontal glass-panel">
-                <div className="deal-icon-large"><deal.Icon size={32} /></div>
+                <div className="deal-logo-container">
+                  <img src={deal.logo} alt={deal.brand} className="deal-logo" />
+                </div>
                 <div>
                   <div className="caption text-accent">{deal.offer}</div>
                   <div className="utility" style={{ fontSize: '16px', marginTop: '4px' }}>
