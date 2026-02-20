@@ -59,18 +59,32 @@ export default function EarnScreen() {
       </div>
 
       <div className="content-area">
-        <div className="earn-cards">
-          <div className="earn-card golden-ticket-card glass-panel" style={{ position: 'relative' }}>
-            <button
-              className="ticket-info-btn"
-              onClick={() => setShowTicketInfo(true)}
-              aria-label="How to earn Golden Tickets"
-            >
-              <MdInfo size={16} />
-            </button>
-            <div className="earn-card-icon"><MdConfirmationNumber size={32} /></div>
-            <div className="earn-card-value">+1</div>
-            <div className="caption">Total: 3 Golden Tickets</div>
+        {/* ── Premium Golden Ticket ── */}
+        <div className="golden-ticket-wrapper">
+          <div className="golden-ticket-glow"></div>
+          <div className="golden-ticket" onClick={() => setShowTicketInfo(true)}>
+            <div className="golden-ticket-notch golden-ticket-notch-left"></div>
+            <div className="golden-ticket-notch golden-ticket-notch-right"></div>
+            <div className="golden-ticket-shine"></div>
+            <div className="golden-ticket-inner">
+              <div className="golden-ticket-left">
+                <div className="golden-ticket-stars">★ ★ ★</div>
+                <div className="golden-ticket-label">GOLDEN TICKET</div>
+                <div className="golden-ticket-divider"></div>
+                <div className="golden-ticket-sub">ADMIT ONE • FSP ELITE</div>
+              </div>
+              <div className="golden-ticket-perforation"></div>
+              <div className="golden-ticket-right">
+                <div className="golden-ticket-count">3</div>
+                <div className="golden-ticket-count-label">TICKETS</div>
+                <div className="golden-ticket-new">+1 NEW</div>
+              </div>
+            </div>
+            <div className="golden-ticket-serial">
+              <span>№ 000578427</span>
+              <span>TAP FOR DETAILS</span>
+              <span>№ 000578427</span>
+            </div>
           </div>
         </div>
 
@@ -142,8 +156,8 @@ export default function EarnScreen() {
           <div className="ticket-modal" onClick={e => e.stopPropagation()}>
             <div className="ticket-modal-header">
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <MdConfirmationNumber size={22} style={{ color: 'var(--color-accent)' }} />
-                <span className="display-text" style={{ fontSize: '14px', letterSpacing: '2px' }}>HOW TO EARN TICKETS</span>
+                <MdConfirmationNumber size={22} style={{ color: '#d4a017' }} />
+                <span className="display-text" style={{ fontSize: '14px', letterSpacing: '2px', background: 'linear-gradient(135deg, #f5d060, #d4a017)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>HOW TO EARN TICKETS</span>
               </div>
               <button className="ticket-modal-close" onClick={() => setShowTicketInfo(false)}>
                 <MdClose size={20} />
@@ -152,7 +166,7 @@ export default function EarnScreen() {
             <div className="ticket-rules-list">
               {TICKET_RULES.map((rule, i) => (
                 <div key={i} className="ticket-rule-row">
-                  <MdCheckCircle size={18} style={{ color: 'var(--color-accent)', flexShrink: 0, marginTop: '2px' }} />
+                  <MdCheckCircle size={18} style={{ color: '#d4a017', flexShrink: 0, marginTop: '2px' }} />
                   <div className="ticket-rule-info">
                     <div className="utility" style={{ fontSize: '14px' }}>{rule.label}</div>
                     <div className="caption" style={{ color: 'var(--color-text-secondary)', marginTop: '2px' }}>{rule.desc}</div>
